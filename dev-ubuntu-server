@@ -1,0 +1,82 @@
+Awesome 🚀 — now you want to set up a Node.js backend along with your React frontend.
+
+Let’s go step by step to make it work properly on your Ubuntu server and accessible from outside.
+
+🧩 Step 1: Confirm Node.js & npm are installed
+
+(If you followed the React setup, you already have these.)
+
+node -v
+npm -v
+
+
+If not installed:
+
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+
+📁 Step 2: Create your Node.js project
+
+Make a new folder for the backend:
+
+mkdir node-backend
+cd node-backend
+npm init -y
+
+⚙️ Step 3: Install Express (for a web API)
+npm install express
+
+📝 Step 4: Create a simple server
+
+Create a file named server.js:
+
+nano server.js
+
+
+Paste this:
+
+const express = require('express');
+const app = express();
+const PORT = 5000;
+
+app.get('/', (req, res) => {
+  res.send('🚀 Node.js server is running successfully!');
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on http://0.0.0.0:${PORT}`);
+});
+
+
+Save (Ctrl+O, Enter, Ctrl+X).
+
+▶️ Step 5: Run your server
+node server.js
+
+
+You should see:
+
+Server running on http://0.0.0.0:5000
+
+🌐 Step 6: Allow external access
+
+If you have UFW enabled:
+
+sudo ufw allow 5000
+sudo ufw reload
+
+
+Now check in your browser:
+
+http://<your-server-public-ip>:5000
+
+
+onnect React + Node.js
+
+If you want React to talk to this backend:
+
+React frontend → port 3000
+
+Node backend → port 5000
+
+✅ You’ll see 🚀 Node.js server is running successfully!
